@@ -98,6 +98,10 @@ DEMOS = [
     ("explore", "enterprise-ontology", "Enterprise Ontology",
      "The master ontology across six SAP BDC 360 apps on Snowflake: the business entities they share and the "
      "graph that links them.", ["Ontology", "Knowledge graph"], "enterprise-ontology"),
+    ("explore", "p2p-ontology", "Procure to Pay Ontology",
+     "Procure-to-pay risk and recovery built entirely on Snowflake Business Ontology: a high-risk supplier fails, "
+     "the ripple across plants and company codes, reroutes to contracted alternates, payment blocks and a governed "
+     "S/4HANA writeback.", ["Ontology", "Business Ontology", "S/4HANA writeback"], "p2p-ontology"),
     ("explore", "supply-chain-ontology", "Supply Chain Ontology",
      "Ontology explorer for the supply-chain slice of the SAP BDC catalog: 36 data products and 338 CDS entities, "
      "with graph traversal and Cortex Analyst.", ["Ontology", "Cortex Analyst"], "supply-chain-ontology"),
