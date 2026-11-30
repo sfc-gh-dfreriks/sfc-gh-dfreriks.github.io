@@ -298,5 +298,27 @@
   "Mitigation & Recovery",
   "Execute in S/4HANA",
   "Digital Thread"
+ ],
+ "mfg-finance-enterprise-public": [
+  "Ask Cortex",
+  "Overview / P&L",
+  "Income Statement",
+  "Profitability",
+  "Budget vs Actual",
+  "Balance Sheet",
+  "Balance Sheet (Statement)",
+  "General Ledger & Journals",
+  "Subledger Accounting",
+  "Working Capital",
+  "Cash & Treasury",
+  "FX",
+  "Close & Controls",
+  "Intercompany",
+  "Tax & T&E",
+  "Data Sources",
+  "Field Mapping",
+  "SAP Metadata",
+  "Sources & Lineage (dbt)",
+  "Pipeline in 3D"
  ]
 }

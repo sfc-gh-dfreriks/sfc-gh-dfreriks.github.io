@@ -71,6 +71,10 @@ DEMOS = [
      "Plan, make and deliver across SAP ECC and S/4HANA together: demand and S&OP, MRP and capacity, inventory, "
      "production and asset health, digital thread, suppliers, OTIF, freight, warehouse and cost, with an executive control tower.",
      ["ECC + S/4HANA", "BDC optional", "Planning, MES, WMS", "Cortex"], "mfg-use-cases"),
+    ("mfg", "mfg-finance-enterprise-public", "Finance Enterprise",
+     "Record-to-report across S/4HANA (ACDOCA) and an acquired ECC entity: income statement in eight formats, balance sheet, "
+     "subledger tie-outs, G/L and journal analysis, close exceptions, cash, FX, intercompany and audit findings.",
+     ["S/4HANA + ECC", "BDC optional", "Close, treasury, EPM", "Cortex"], "mfg-use-cases"),
     ("oge", "mfg-hydrocarbon-accounting-public", "Hydrocarbon Accounting 360",
      "From the wellhead to the owner check: production volumes, valuation and realized prices, royalties and owner "
      "distribution, lease operating expense, netbacks and volume-to-revenue reconciliation.",
