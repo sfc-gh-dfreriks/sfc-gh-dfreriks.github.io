@@ -35,7 +35,7 @@ SECTIONS = [
 # Shorter names for the tab bar.
 TAB_LABEL = {"sap360": "SAP BDC 360", "mfg": "Manufacturing", "oge": "Oil, Gas & Energy", "explore": "Ontologies & explorers"}
 
-# (section, site repo, title, description, tags, source repo)
+# (section, site repo, title, description, tags, source repo: kept for reference, not linked on the page)
 DEMOS = [
     ("sap360", "finance-360-public", "Finance 360",
      "Live, AI-powered finance analytics from SAP BDC standard data products, with Ask Cortex on every page and a "
@@ -152,7 +152,7 @@ def card(repo, title, desc, tags, src):
           <p>{e(desc)}</p>
           {pages}
           <div class=tags>{tag_html}</div>
-          <div class=links><a class=btn href="{PAGES}{repo}/" target=_blank rel=noopener>Open demo</a><a class=src href="{GH}{src}" target=_blank rel=noopener>Source</a></div>
+          <div class=links><a class=btn href="{PAGES}{repo}/" target=_blank rel=noopener>Open demo</a></div>
         </div>
       </article>"""
 
@@ -207,7 +207,7 @@ function show(key) {{
 tabs.forEach((t) => t.addEventListener("click", (e) => {{ e.preventDefault(); history.replaceState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); }}));
 show(location.hash.slice(1));
 </script>
-<footer><div class=wrap>Dave Freriks · Snowflake · <a href="https://github.com/sfc-gh-dfreriks">github.com/sfc-gh-dfreriks</a> · updated {dt.date.today():%d %B %Y}</div></footer>
+<footer><div class=wrap>Dave Freriks · Snowflake · updated {dt.date.today():%d %B %Y}</div></footer>
 </body>
 </html>
 """
