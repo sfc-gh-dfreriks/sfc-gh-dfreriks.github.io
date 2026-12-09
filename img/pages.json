@@ -320,5 +320,27 @@
   "SAP Metadata",
   "Sources & Lineage (dbt)",
   "Pipeline in 3D"
+ ],
+ "mfg-working-capital-enterprise-public": [
+  "Ask Cortex",
+  "Executive Overview",
+  "Cash Conversion Cycle",
+  "Receivables & DSO",
+  "Collections Worklist",
+  "Disputes & Deductions",
+  "Credit Risk",
+  "Cash Application",
+  "Payables & DPO",
+  "Payment Timing & Terms",
+  "Early Payment & SCF",
+  "Inventory & DIO",
+  "Excess & Obsolete",
+  "Cash & Liquidity",
+  "Cash Release Opportunities",
+  "Data Sources",
+  "Field Mapping",
+  "SAP Metadata",
+  "Sources & Lineage (dbt)",
+  "Pipeline in 3D"
  ]
 }

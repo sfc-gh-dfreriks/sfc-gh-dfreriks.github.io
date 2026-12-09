@@ -75,6 +75,11 @@ DEMOS = [
      "Record-to-report across S/4HANA (ACDOCA) and an acquired ECC entity: income statement in eight formats, balance sheet, "
      "subledger tie-outs, G/L and journal analysis, close exceptions, cash, FX, intercompany and audit findings.",
      ["S/4HANA + ECC", "BDC optional", "Close, treasury, EPM", "Cortex"], "mfg-use-cases"),
+    ("mfg", "mfg-working-capital-enterprise-public", "Working Capital Enterprise",
+     "The cash conversion cycle across S/4HANA (FSCM credit and disputes) and an acquired ECC entity: DSO, DIO and DPO by entity, "
+     "collections worklist, disputes, credit risk, payment terms, discounts and SCF, excess stock, bank-to-book, 13-week cash forecast "
+     "and the cash-release levers.",
+     ["S/4HANA + ECC", "BDC optional", "AR automation, SCF, treasury", "Cortex"], "mfg-use-cases"),
     ("oge", "mfg-hydrocarbon-accounting-public", "Hydrocarbon Accounting 360",
      "From the wellhead to the owner check: production volumes, valuation and realized prices, royalties and owner "
      "distribution, lease operating expense, netbacks and volume-to-revenue reconciliation.",

@@ -17,7 +17,7 @@
     energy use cases, and catalog explorers. Every demo runs in the browser with no login, on synthetic or representative data.</p>
   </div>
 </header>
-<nav class=tabs aria-label="Demo groups"><div class=wrap><a class=tab href="#all" data-tab="all">All<span>21</span></a><a class=tab href="#sap360" data-tab="sap360">SAP BDC 360<span>6</span></a><a class=tab href="#mfg" data-tab="mfg">Manufacturing<span>5</span></a><a class=tab href="#oge" data-tab="oge">Oil, Gas &amp; Energy<span>6</span></a><a class=tab href="#explore" data-tab="explore">Ontologies &amp; explorers<span>4</span></a></div></nav>
+<nav class=tabs aria-label="Demo groups"><div class=wrap><a class=tab href="#all" data-tab="all">All<span>22</span></a><a class=tab href="#sap360" data-tab="sap360">SAP BDC 360<span>6</span></a><a class=tab href="#mfg" data-tab="mfg">Manufacturing<span>6</span></a><a class=tab href="#oge" data-tab="oge">Oil, Gas &amp; Energy<span>6</span></a><a class=tab href="#explore" data-tab="explore">Ontologies &amp; explorers<span>4</span></a></div></nav>
 <main class=wrap>
   <section id=sap360>
     <h2>SAP Business Data Cloud 360 apps</h2>
@@ -137,6 +137,16 @@
           <p class=pages><b>20 pages:</b> Ask Cortex · Overview / P&amp;L · Income Statement · Profitability · Budget vs Actual · Balance Sheet · Balance Sheet (Statement) · General Ledger &amp; Journals · Subledger Accounting · Working Capital · Cash &amp; Treasury · FX · Close &amp; Controls · Intercompany · Tax &amp; T&amp;E · Data Sources · Field Mapping · SAP Metadata · Sources &amp; Lineage (dbt) · Pipeline in 3D</p>
           <div class=tags><span class=tag>S/4HANA + ECC</span><span class=tag>BDC optional</span><span class=tag>Close, treasury, EPM</span><span class=tag>Cortex</span></div>
           <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/mfg-finance-enterprise-public/" target=_blank rel=noopener>Open demo</a></div>
+        </div>
+      </article>
+      <article class=card>
+        <a class=thumb href="https://sfc-gh-dfreriks.github.io/mfg-working-capital-enterprise-public/" target=_blank rel=noopener><img src="img/mfg-working-capital-enterprise-public.jpg" alt="Working Capital Enterprise screenshot" loading=lazy></a>
+        <div class=body>
+          <h3><a href="https://sfc-gh-dfreriks.github.io/mfg-working-capital-enterprise-public/" target=_blank rel=noopener>Working Capital Enterprise</a></h3>
+          <p>The cash conversion cycle across S/4HANA (FSCM credit and disputes) and an acquired ECC entity: DSO, DIO and DPO by entity, collections worklist, disputes, credit risk, payment terms, discounts and SCF, excess stock, bank-to-book, 13-week cash forecast and the cash-release levers.</p>
+          <p class=pages><b>20 pages:</b> Ask Cortex · Executive Overview · Cash Conversion Cycle · Receivables &amp; DSO · Collections Worklist · Disputes &amp; Deductions · Credit Risk · Cash Application · Payables &amp; DPO · Payment Timing &amp; Terms · Early Payment &amp; SCF · Inventory &amp; DIO · Excess &amp; Obsolete · Cash &amp; Liquidity · Cash Release Opportunities · Data Sources · Field Mapping · SAP Metadata · Sources &amp; Lineage (dbt) · Pipeline in 3D</p>
+          <div class=tags><span class=tag>S/4HANA + ECC</span><span class=tag>BDC optional</span><span class=tag>AR automation, SCF, treasury</span><span class=tag>Cortex</span></div>
+          <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/mfg-working-capital-enterprise-public/" target=_blank rel=noopener>Open demo</a></div>
         </div>
       </article>
     </div>
@@ -267,6 +277,6 @@ function show(key) {
 tabs.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); }));
 show(location.hash.slice(1));
 </script>
-<footer><div class=wrap>Dave Freriks · Snowflake · updated 08 December 2026</div></footer>
+<footer><div class=wrap>Dave Freriks · Snowflake · updated 09 December 2026</div></footer>
 </body>
 </html>
