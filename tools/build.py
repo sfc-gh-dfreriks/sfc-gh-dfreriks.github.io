@@ -69,6 +69,11 @@ DEMOS = [
      "hour of each line is worth, changeover overruns, night-shift rejects and SAP order yield against plan. AVEVA data simulated until "
      "the zero-copy connector is available.",
      ["S/4HANA + ECC", "AVEVA", "dbt", "Cortex"], "mfg-use-cases"),
+    ("aveva", "mfg-energy-carbon-public", "Energy & Carbon per Unit - Aveva",
+     "AVEVA energy meters joined to SAP S/4HANA orders and deliveries and the utility tariff: kWh, CO2e and dollars per unit, "
+     "energy paid for while lines stand still, the restart that sets each month's demand charge, product carbon footprints and "
+     "CBAM embedded emissions for castings shipped to the EU. AVEVA data simulated until the zero-copy connector is available.",
+     ["S/4HANA + ECC", "AVEVA", "dbt", "Cortex"], "mfg-use-cases"),
     ("mfg", "mfg-multi-erp-spend-public", "Multi-ERP Spend & Supplier Risk",
      "One spend and supplier-risk view across two SAP instances and acquired Oracle EBS, Dynamics 365, NetSuite and "
      "Coupa: supplier golden record, price variance by plant, risk and a supplier optimization model.",

@@ -422,5 +422,21 @@
   "Use Cases / Insight Apps",
   "Correlation",
   "Coverage & Scorecard"
+ ],
+ "mfg-energy-carbon-public": [
+  "Ask Cortex",
+  "Executive Dashboard",
+  "Energy per Unit",
+  "Idle & Base Load",
+  "Demand Peaks",
+  "Product Carbon Footprint",
+  "CBAM Shipments",
+  "Meter Reconciliation",
+  "AVEVA Meters & Settings",
+  "Data Sources",
+  "Field Mapping",
+  "SAP Metadata",
+  "Sources & Lineage (dbt)",
+  "Pipeline in 3D"
  ]
 }

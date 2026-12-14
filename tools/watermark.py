@@ -34,7 +34,7 @@ APPS = {
     "supply-chain-360-public": HOME / "Documents/SAP/SAP-Qlikstarts/supply-chain-360-public/index.html",
     "sap-bdc-data-products": SKILLS / "sap-bdc-data-products/client/index.html",
     **{r: GH / r / "index.html" for r in [
-        "mfg-order-to-cash-public", "mfg-production-loss-public", "mfg-multi-erp-spend-public", "mfg-procure-to-pay-public",
+        "mfg-order-to-cash-public", "mfg-production-loss-public", "mfg-energy-carbon-public", "mfg-multi-erp-spend-public", "mfg-procure-to-pay-public",
         "mfg-supply-chain-enterprise-public", "mfg-finance-enterprise-public", "mfg-working-capital-enterprise-public",
         "mfg-sales-enterprise-public", "mfg-spend-enterprise-public", "mfg-people-enterprise-public",
         "mfg-hydrocarbon-accounting-public", "mfg-asset-integrity-public", "mfg-downstream-margin-public",
@@ -48,7 +48,7 @@ APPS = {
 MFG = GH / "mfg-use-cases"
 INTERNAL = {
     **{f"mfg-use-cases/{u}": MFG / "use_cases" / u / "app/client/index.html" for u in [
-        "01_multi_erp_spend", "03_production_loss", "09_order_to_cash", "10_procure_to_pay", "11_supply_chain_enterprise",
+        "01_multi_erp_spend", "03_production_loss", "23_energy_carbon", "09_order_to_cash", "10_procure_to_pay", "11_supply_chain_enterprise",
         "12_finance_enterprise", "13_working_capital_enterprise", "14_sales_enterprise", "15_spend_enterprise",
         "16_people_enterprise", "30_hydrocarbon_accounting", "31_asset_integrity", "32_downstream_margin", "33_emissions_mrv",
         "34_jv_partner_exchange", "35_utilities_meter_to_cash"]},
