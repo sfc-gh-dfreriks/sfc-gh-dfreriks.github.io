@@ -25,6 +25,9 @@ SECTIONS = [
     ("mfg", "Manufacturing use cases",
      "Portable apps on the mfg-use-cases framework: any SAP (ECC, S/4HANA, BW or BDC) plus non-SAP sources, "
      "spec-generated dbt adapters, gold dynamic tables, a semantic view and a Cortex Agent."),
+    ("aveva", "AVEVA + SAP",
+     "Industrial data from AVEVA (CONNECT data services, PI streams and event store) joined with SAP on Snowflake: machine "
+     "events valued with SAP cost, price and orders. AVEVA data is simulated until the zero-copy connector is available."),
     ("oge", "Oil, Gas & Energy use cases",
      "The same framework for oil, gas, energy and utilities: SAP IS-Oil and IS-U (simulated) plus operational sources such as "
      "historians, LDAR, CTRM, satellite and CEMS emissions, partner portals and smart meters."),
@@ -33,7 +36,7 @@ SECTIONS = [
 ]
 
 # Shorter names for the tab bar.
-TAB_LABEL = {"sap360": "SAP BDC 360", "mfg": "Manufacturing", "oge": "Oil, Gas & Energy", "explore": "Ontologies & explorers"}
+TAB_LABEL = {"sap360": "SAP BDC 360", "mfg": "Manufacturing", "aveva": "AVEVA", "oge": "Oil, Gas & Energy", "explore": "Ontologies & explorers"}
 
 # (section, site repo, title, description, tags, source repo: kept for reference, not linked on the page)
 DEMOS = [
@@ -59,6 +62,11 @@ DEMOS = [
      "Quote to cash across SAP and Salesforce CPQ, carrier tracking, AR automation and bank statements: OTIF, DSO "
      "against best possible, CEI, disputes by root cause, cash application and Customer 360.",
      ["Any SAP", "Non-SAP sources", "dbt", "Cortex"], "mfg-use-cases"),
+    ("aveva", "mfg-production-loss-public", "Production Loss in Dollars",
+     "AVEVA machine data valued with SAP S/4HANA cost and price: loss in dollars by line, OEE bucket, reason and shift, what one lost "
+     "hour of each line is worth, changeover overruns, night-shift rejects and SAP order yield against plan. AVEVA data simulated until "
+     "the zero-copy connector is available.",
+     ["S/4HANA + ECC", "AVEVA", "dbt", "Cortex"], "mfg-use-cases"),
     ("mfg", "mfg-multi-erp-spend-public", "Multi-ERP Spend & Supplier Risk",
      "One spend and supplier-risk view across two SAP instances and acquired Oracle EBS, Dynamics 365, NetSuite and "
      "Coupa: supplier golden record, price variance by plant, risk and a supplier optimization model.",
@@ -80,6 +88,18 @@ DEMOS = [
      "collections worklist, disputes, credit risk, payment terms, discounts and SCF, excess stock, bank-to-book, 13-week cash forecast "
      "and the cash-release levers.",
      ["S/4HANA + ECC", "BDC optional", "AR automation, SCF, treasury", "Cortex"], "mfg-use-cases"),
+    ("mfg", "mfg-sales-enterprise-public", "Sales Enterprise",
+     "Lead to cash across S/4HANA and ECC with CRM, CPQ, marketing, commerce and planning: where revenue and margin come from, "
+     "pipeline coverage against plan, discount leakage, rep and campaign performance, slipping customers and what the CRM actually sees.",
+     ["S/4HANA + ECC", "BDC optional", "CRM, CPQ, commerce", "Cortex"], "mfg-use-cases"),
+    ("mfg", "mfg-spend-enterprise-public", "Spend Enterprise",
+     "Source-to-pay spend across S/4HANA and ECC: what the group buys and from whom, contract coverage, off-contract and no-PO buying, "
+     "price differences between entities, whether awarded savings reach the PO price, expiring contracts and concentrated, riskier suppliers.",
+     ["S/4HANA + ECC", "BDC optional", "Procurement, supplier risk", "Cortex"], "mfg-use-cases"),
+    ("mfg", "mfg-people-enterprise-public", "People Enterprise",
+     "Hire to retire across SAP HCM and SuccessFactors: workforce movement, attrition and regretted exits, time to fill and its overtime "
+     "cost, pay against ranges and between women and men, early warnings from sickness and engagement, retirements and payroll leakage.",
+     ["SAP HCM + SuccessFactors", "BDC", "Payroll, engagement", "Cortex"], "mfg-use-cases"),
     ("oge", "mfg-hydrocarbon-accounting-public", "Hydrocarbon Accounting 360",
      "From the wellhead to the owner check: production volumes, valuation and realized prices, royalties and owner "
      "distribution, lease operating expense, netbacks and volume-to-revenue reconciliation.",
@@ -182,7 +202,7 @@ def page():
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
 <title>SAP + Snowflake demos · Dave Freriks</title>
-<meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing and oil, gas and energy use cases, and ontology explorers.">
+<meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing, AVEVA and oil, gas and energy use cases, and ontology explorers.">
 <link rel=icon href="img/snowflake_logo.svg">
 <link rel=stylesheet href="style.css">
 </head>
@@ -191,7 +211,7 @@ def page():
   <div class=wrap>
     <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>SAP + Snowflake demos</span></div>
     <h1>Public demo applications</h1>
-    <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing and oil, gas and
+    <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing, AVEVA and oil, gas and
     energy use cases, and catalog explorers. Every demo runs in the browser with no login, on synthetic or representative data.</p>
   </div>
 </header>

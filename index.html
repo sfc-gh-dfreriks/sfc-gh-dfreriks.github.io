@@ -4,7 +4,7 @@
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
 <title>SAP + Snowflake demos · Dave Freriks</title>
-<meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing and oil, gas and energy use cases, and ontology explorers.">
+<meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing, AVEVA and oil, gas and energy use cases, and ontology explorers.">
 <link rel=icon href="img/snowflake_logo.svg">
 <link rel=stylesheet href="style.css">
 </head>
@@ -13,11 +13,11 @@
   <div class=wrap>
     <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>SAP + Snowflake demos</span></div>
     <h1>Public demo applications</h1>
-    <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing and oil, gas and
+    <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing, AVEVA and oil, gas and
     energy use cases, and catalog explorers. Every demo runs in the browser with no login, on synthetic or representative data.</p>
   </div>
 </header>
-<nav class=tabs aria-label="Demo groups"><div class=wrap><a class=tab href="#all" data-tab="all">All<span>22</span></a><a class=tab href="#sap360" data-tab="sap360">SAP BDC 360<span>6</span></a><a class=tab href="#mfg" data-tab="mfg">Manufacturing<span>6</span></a><a class=tab href="#oge" data-tab="oge">Oil, Gas &amp; Energy<span>6</span></a><a class=tab href="#explore" data-tab="explore">Ontologies &amp; explorers<span>4</span></a></div></nav>
+<nav class=tabs aria-label="Demo groups"><div class=wrap><a class=tab href="#all" data-tab="all">All<span>26</span></a><a class=tab href="#sap360" data-tab="sap360">SAP BDC 360<span>6</span></a><a class=tab href="#mfg" data-tab="mfg">Manufacturing<span>9</span></a><a class=tab href="#aveva" data-tab="aveva">AVEVA<span>1</span></a><a class=tab href="#oge" data-tab="oge">Oil, Gas &amp; Energy<span>6</span></a><a class=tab href="#explore" data-tab="explore">Ontologies &amp; explorers<span>4</span></a></div></nav>
 <main class=wrap>
   <section id=sap360>
     <h2>SAP Business Data Cloud 360 apps</h2>
@@ -100,16 +100,6 @@
         </div>
       </article>
       <article class=card>
-        <a class=thumb href="https://sfc-gh-dfreriks.github.io/mfg-production-loss-public/" target=_blank rel=noopener><img src="img/mfg-production-loss-public.jpg" alt="Production Loss in Dollars screenshot" loading=lazy></a>
-        <div class=body>
-          <h3><a href="https://sfc-gh-dfreriks.github.io/mfg-production-loss-public/" target=_blank rel=noopener>Production Loss in Dollars</a></h3>
-          <p>AVEVA machine data valued with SAP S/4HANA cost and price: loss in dollars by line, OEE bucket, reason and shift, what one lost hour of each line is worth, changeover overruns, night-shift rejects and SAP order yield against plan. AVEVA data simulated until the zero-copy connector is available.</p>
-          <p class=pages><b>13 pages:</b> Ask Cortex · Executive Dashboard · Loss Tree · Line &amp; Shift · Event Explorer · Order Impact · Bottleneck &amp; Capacity · AVEVA Assets &amp; Streams · Data Sources · Field Mapping · SAP Metadata · Sources &amp; Lineage (dbt) · Pipeline in 3D</p>
-          <div class=tags><span class=tag>S/4HANA + ECC</span><span class=tag>AVEVA</span><span class=tag>dbt</span><span class=tag>Cortex</span></div>
-          <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/mfg-production-loss-public/" target=_blank rel=noopener>Open demo</a></div>
-        </div>
-      </article>
-      <article class=card>
         <a class=thumb href="https://sfc-gh-dfreriks.github.io/mfg-multi-erp-spend-public/" target=_blank rel=noopener><img src="img/mfg-multi-erp-spend-public.jpg" alt="Multi-ERP Spend &amp; Supplier Risk screenshot" loading=lazy></a>
         <div class=body>
           <h3><a href="https://sfc-gh-dfreriks.github.io/mfg-multi-erp-spend-public/" target=_blank rel=noopener>Multi-ERP Spend &amp; Supplier Risk</a></h3>
@@ -157,6 +147,52 @@
           <p class=pages><b>20 pages:</b> Ask Cortex · Executive Overview · Cash Conversion Cycle · Receivables &amp; DSO · Collections Worklist · Disputes &amp; Deductions · Credit Risk · Cash Application · Payables &amp; DPO · Payment Timing &amp; Terms · Early Payment &amp; SCF · Inventory &amp; DIO · Excess &amp; Obsolete · Cash &amp; Liquidity · Cash Release Opportunities · Data Sources · Field Mapping · SAP Metadata · Sources &amp; Lineage (dbt) · Pipeline in 3D</p>
           <div class=tags><span class=tag>S/4HANA + ECC</span><span class=tag>BDC optional</span><span class=tag>AR automation, SCF, treasury</span><span class=tag>Cortex</span></div>
           <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/mfg-working-capital-enterprise-public/" target=_blank rel=noopener>Open demo</a></div>
+        </div>
+      </article>
+      <article class=card>
+        <a class=thumb href="https://sfc-gh-dfreriks.github.io/mfg-sales-enterprise-public/" target=_blank rel=noopener><img src="img/mfg-sales-enterprise-public.jpg" alt="Sales Enterprise screenshot" loading=lazy></a>
+        <div class=body>
+          <h3><a href="https://sfc-gh-dfreriks.github.io/mfg-sales-enterprise-public/" target=_blank rel=noopener>Sales Enterprise</a></h3>
+          <p>Lead to cash across S/4HANA and ECC with CRM, CPQ, marketing, commerce and planning: where revenue and margin come from, pipeline coverage against plan, discount leakage, rep and campaign performance, slipping customers and what the CRM actually sees.</p>
+          <p class=pages><b>21 pages:</b> Ask Cortex · Executive Overview · Revenue · Bookings &amp; Backlog · Pipeline &amp; Coverage · Forecast vs Plan · Marketing Funnel · Campaign ROI · Quotes (CPQ) · Pricing &amp; Discounts · Gross Margin · Sales Reps · Customer Health · Products · Online Commerce · CRM vs ERP Coverage · Data Sources · Field Mapping · SAP Metadata · Sources &amp; Lineage (dbt) · Pipeline in 3D</p>
+          <div class=tags><span class=tag>S/4HANA + ECC</span><span class=tag>BDC optional</span><span class=tag>CRM, CPQ, commerce</span><span class=tag>Cortex</span></div>
+          <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/mfg-sales-enterprise-public/" target=_blank rel=noopener>Open demo</a></div>
+        </div>
+      </article>
+      <article class=card>
+        <a class=thumb href="https://sfc-gh-dfreriks.github.io/mfg-spend-enterprise-public/" target=_blank rel=noopener><img src="img/mfg-spend-enterprise-public.jpg" alt="Spend Enterprise screenshot" loading=lazy></a>
+        <div class=body>
+          <h3><a href="https://sfc-gh-dfreriks.github.io/mfg-spend-enterprise-public/" target=_blank rel=noopener>Spend Enterprise</a></h3>
+          <p>Source-to-pay spend across S/4HANA and ECC: what the group buys and from whom, contract coverage, off-contract and no-PO buying, price differences between entities, whether awarded savings reach the PO price, expiring contracts and concentrated, riskier suppliers.</p>
+          <p class=pages><b>19 pages:</b> Ask Cortex · Executive Overview · Spend Cube · Categories · Suppliers · Tail Spend · Contracts &amp; Renewals · Off-Contract Spend · Price Harmonization · Savings Realization · Sourcing Pipeline · Non-PO Spend · Supplier Risk · ESG &amp; Diversity · Data Sources · Field Mapping · SAP Metadata · Sources &amp; Lineage (dbt) · Pipeline in 3D</p>
+          <div class=tags><span class=tag>S/4HANA + ECC</span><span class=tag>BDC optional</span><span class=tag>Procurement, supplier risk</span><span class=tag>Cortex</span></div>
+          <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/mfg-spend-enterprise-public/" target=_blank rel=noopener>Open demo</a></div>
+        </div>
+      </article>
+      <article class=card>
+        <a class=thumb href="https://sfc-gh-dfreriks.github.io/mfg-people-enterprise-public/" target=_blank rel=noopener><img src="img/mfg-people-enterprise-public.jpg" alt="People Enterprise screenshot" loading=lazy></a>
+        <div class=body>
+          <h3><a href="https://sfc-gh-dfreriks.github.io/mfg-people-enterprise-public/" target=_blank rel=noopener>People Enterprise</a></h3>
+          <p>Hire to retire across SAP HCM and SuccessFactors: workforce movement, attrition and regretted exits, time to fill and its overtime cost, pay against ranges and between women and men, early warnings from sickness and engagement, retirements and payroll leakage.</p>
+          <p class=pages><b>19 pages:</b> Ask Cortex · Executive Overview · Headcount &amp; Movements · Attrition · Recruiting · Labour Cost &amp; Overtime · Compensation · Pay Equity · Absence · Engagement · Talent &amp; Performance · Learning &amp; Compliance · Retirement Risk · Payroll Audit · Data Sources · Field Mapping · SAP Metadata · Sources &amp; Lineage (dbt) · Pipeline in 3D</p>
+          <div class=tags><span class=tag>SAP HCM + SuccessFactors</span><span class=tag>BDC</span><span class=tag>Payroll, engagement</span><span class=tag>Cortex</span></div>
+          <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/mfg-people-enterprise-public/" target=_blank rel=noopener>Open demo</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id=aveva>
+    <h2>AVEVA + SAP</h2>
+    <p class=lead>Industrial data from AVEVA (CONNECT data services, PI streams and event store) joined with SAP on Snowflake: machine events valued with SAP cost, price and orders. AVEVA data is simulated until the zero-copy connector is available.</p>
+    <div class=grid>
+      <article class=card>
+        <a class=thumb href="https://sfc-gh-dfreriks.github.io/mfg-production-loss-public/" target=_blank rel=noopener><img src="img/mfg-production-loss-public.jpg" alt="Production Loss in Dollars screenshot" loading=lazy></a>
+        <div class=body>
+          <h3><a href="https://sfc-gh-dfreriks.github.io/mfg-production-loss-public/" target=_blank rel=noopener>Production Loss in Dollars</a></h3>
+          <p>AVEVA machine data valued with SAP S/4HANA cost and price: loss in dollars by line, OEE bucket, reason and shift, what one lost hour of each line is worth, changeover overruns, night-shift rejects and SAP order yield against plan. AVEVA data simulated until the zero-copy connector is available.</p>
+          <p class=pages><b>13 pages:</b> Ask Cortex · Executive Dashboard · Loss Tree · Line &amp; Shift · Event Explorer · Order Impact · Bottleneck &amp; Capacity · AVEVA Assets &amp; Streams · Data Sources · Field Mapping · SAP Metadata · Sources &amp; Lineage (dbt) · Pipeline in 3D</p>
+          <div class=tags><span class=tag>S/4HANA + ECC</span><span class=tag>AVEVA</span><span class=tag>dbt</span><span class=tag>Cortex</span></div>
+          <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/mfg-production-loss-public/" target=_blank rel=noopener>Open demo</a></div>
         </div>
       </article>
     </div>
@@ -236,7 +272,7 @@
         <div class=body>
           <h3><a href="https://sfc-gh-dfreriks.github.io/enterprise-ontology/" target=_blank rel=noopener>Enterprise Ontology</a></h3>
           <p>The master ontology across six SAP BDC 360 apps on Snowflake: the business entities they share and the graph that links them.</p>
-          <p class=pages><b>13 pages:</b> Ask Cortex · Executive Dashboard · Management Use Cases · Enterprise Scenario Studio · Impact Map · Risk Outcome · Mitigation &amp; Recovery · Master Ontology Model · Customer 360 · Supplier 360 · Golden-Record Crosswalk · Enterprise Graph · BDC Lineage</p>
+          <p class=pages><b>12 pages:</b> Ontology · Executive Dashboard · Snowflake Ontology Details · Ask Cortex · Management Use Cases · Scenario Studio · Impact Map · Mitigation &amp; Recovery · Customer 360 · Supplier 360 · Golden-Record Crosswalk · BDC Lineage</p>
           <div class=tags><span class=tag>Ontology</span><span class=tag>Knowledge graph</span></div>
           <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/enterprise-ontology/" target=_blank rel=noopener>Open demo</a></div>
         </div>
@@ -246,7 +282,7 @@
         <div class=body>
           <h3><a href="https://sfc-gh-dfreriks.github.io/p2p-ontology/" target=_blank rel=noopener>Procure to Pay Ontology</a></h3>
           <p>Procure-to-pay risk and recovery built entirely on Snowflake Business Ontology: a high-risk supplier fails, the ripple across plants and company codes, reroutes to contracted alternates, payment blocks and a governed S/4HANA writeback.</p>
-          <p class=pages><b>10 pages:</b> Ontology · Executive Dashboard · Snowflake Ontology Details · Ask Cortex · Guided Demo · Scenario Studio · Ripple Map · Mitigation &amp; Recovery · Execute in S/4HANA · Digital Thread</p>
+          <p class=pages><b>13 pages:</b> Ontology · Executive Dashboard · Snowflake Ontology Details · Cortex Sense · Sense → Ontology · Ask with Sense · Ask Cortex · Guided Demo · Scenario Studio · Ripple Map · Mitigation &amp; Recovery · Execute in S/4HANA · Digital Thread</p>
           <div class=tags><span class=tag>Ontology</span><span class=tag>Business Ontology</span><span class=tag>S/4HANA writeback</span></div>
           <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/p2p-ontology/" target=_blank rel=noopener>Open demo</a></div>
         </div>
@@ -256,7 +292,7 @@
         <div class=body>
           <h3><a href="https://sfc-gh-dfreriks.github.io/supply-chain-ontology/" target=_blank rel=noopener>Supply Chain Ontology</a></h3>
           <p>Ontology explorer for the supply-chain slice of the SAP BDC catalog: 36 data products and 338 CDS entities, with graph traversal and Cortex Analyst.</p>
-          <p class=pages><b>15 pages:</b> Ask Cortex · Executive Dashboard · Ontology Model · SAP BDC Catalog · Graph Traversal · Digital Thread · Business Processes · Use Cases / Insight Apps · Correlation · Coverage &amp; Scorecard · Guided Demo · Scenario Studio · Ripple Map · Mitigation · Optimization Map</p>
+          <p class=pages><b>13 pages:</b> Ontology · Executive Dashboard · Snowflake Ontology Details · Cortex Sense · Sense → Ontology · Ask with Sense · Ask Cortex · Guided Demo · Scenario Studio · Ripple Map · Mitigation &amp; Recovery · Execute in S/4HANA · Digital Thread</p>
           <div class=tags><span class=tag>Ontology</span><span class=tag>Cortex Analyst</span></div>
           <div class=links><a class=btn href="https://sfc-gh-dfreriks.github.io/supply-chain-ontology/" target=_blank rel=noopener>Open demo</a></div>
         </div>
@@ -287,6 +323,6 @@ function show(key) {
 tabs.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); }));
 show(location.hash.slice(1));
 </script>
-<footer><div class=wrap>Dave Freriks · Snowflake · updated 09 December 2026</div></footer>
+<footer><div class=wrap>Dave Freriks · Snowflake · updated 14 December 2026</div></footer>
 </body>
 </html>
