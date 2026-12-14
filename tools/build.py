@@ -12,11 +12,13 @@ import html
 import json
 import pathlib
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 IMG = ROOT / "img"
 GH = "https://github.com/sfc-gh-dfreriks/"
 PAGES = "https://sfc-gh-dfreriks.github.io/"
+CONTACT = "dave.freriks@snowflake.com"  # the Snowflake SAP Partner Team contact (also in tools/watermark.py)
 
 SECTIONS = [
     ("sap360", "SAP Business Data Cloud 360 apps",
@@ -201,7 +203,9 @@ def page():
 <head>
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>SAP + Snowflake demos · Dave Freriks</title>
+<title>SAP + Snowflake demos · Snowflake SAP Partner Team</title>
+<meta name=author content="Snowflake SAP Partner Team ({CONTACT})">
+<meta name=copyright content="(c) {dt.date.today():%Y} Snowflake Inc. Snowflake SAP Partner Team">
 <meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing, AVEVA and oil, gas and energy use cases, and ontology explorers.">
 <link rel=icon href="img/snowflake_logo.svg">
 <link rel=stylesheet href="style.css">
@@ -209,7 +213,10 @@ def page():
 <body>
 <header class=hero>
   <div class=wrap>
-    <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>SAP + Snowflake demos</span></div>
+    <div class=topbar>
+      <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>Snowflake SAP Partner Team</span></div>
+      <a class=contact href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demos: learn more')}"><b>Contact to learn more</b><span>{CONTACT}</span></a>
+    </div>
     <h1>Public demo applications</h1>
     <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing, AVEVA and oil, gas and
     energy use cases, and catalog explorers. Every demo runs in the browser with no login, on synthetic or representative data.</p>
@@ -232,7 +239,7 @@ function show(key) {{
 tabs.forEach((t) => t.addEventListener("click", (e) => {{ e.preventDefault(); history.replaceState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); }}));
 show(location.hash.slice(1));
 </script>
-<footer><div class=wrap>Dave Freriks · Snowflake · updated {dt.date.today():%d %B %Y}</div></footer>
+<footer><div class=wrap>&copy; {dt.date.today():%Y} Snowflake Inc. · Built by the Snowflake SAP Partner Team · <a href="mailto:{CONTACT}">{CONTACT}</a> · updated {dt.date.today():%d %B %Y}</div></footer>
 </body>
 </html>
 """

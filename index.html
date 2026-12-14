@@ -3,7 +3,9 @@
 <head>
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>SAP + Snowflake demos · Dave Freriks</title>
+<title>SAP + Snowflake demos · Snowflake SAP Partner Team</title>
+<meta name=author content="Snowflake SAP Partner Team (dave.freriks@snowflake.com)">
+<meta name=copyright content="(c) 2026 Snowflake Inc. Snowflake SAP Partner Team">
 <meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing, AVEVA and oil, gas and energy use cases, and ontology explorers.">
 <link rel=icon href="img/snowflake_logo.svg">
 <link rel=stylesheet href="style.css">
@@ -11,7 +13,10 @@
 <body>
 <header class=hero>
   <div class=wrap>
-    <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>SAP + Snowflake demos</span></div>
+    <div class=topbar>
+      <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>Snowflake SAP Partner Team</span></div>
+      <a class=contact href="mailto:dave.freriks@snowflake.com?subject=SAP%20%2B%20Snowflake%20demos%3A%20learn%20more"><b>Contact to learn more</b><span>dave.freriks@snowflake.com</span></a>
+    </div>
     <h1>Public demo applications</h1>
     <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing, AVEVA and oil, gas and
     energy use cases, and catalog explorers. Every demo runs in the browser with no login, on synthetic or representative data.</p>
@@ -323,6 +328,6 @@ function show(key) {
 tabs.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); }));
 show(location.hash.slice(1));
 </script>
-<footer><div class=wrap>Dave Freriks · Snowflake · updated 14 December 2026</div></footer>
+<footer><div class=wrap>&copy; 2026 Snowflake Inc. · Built by the Snowflake SAP Partner Team · <a href="mailto:dave.freriks@snowflake.com">dave.freriks@snowflake.com</a> · updated 14 December 2026</div></footer>
 </body>
 </html>
