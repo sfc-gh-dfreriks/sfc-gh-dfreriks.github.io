@@ -6,20 +6,19 @@
     python3 tools/watermark.py --list     # where each public app's index.html is
 
 The block sits outside the React root (#root), so no app code changes. It has three parts:
-  - a badge in the top-right corner: the Snowflake logo, "Tiger Tech Team", the contact email and "Contact to learn more";
+  - a badge in the top-right corner: the Snowflake logo, "Tiger Tech Team" and "Created by {CREATOR}";
   - a faint tiled "Snowflake Tiger Tech Team" watermark (pointer-events: none, so the app stays usable);
   - author / copyright meta tags.
-It is wrapped in BEGIN/END markers, so a re-run replaces it. Edit TEAM, CONTACT or BLOCK below, then re-run.
+It is wrapped in BEGIN/END markers, so a re-run replaces it. Edit TEAM, CREATOR or BLOCK below, then re-run.
 """
 import argparse
-import urllib.parse
 import pathlib
 import re
 import sys
 
 HOME = pathlib.Path.home()
 TEAM = "Snowflake Tiger Tech Team"
-CONTACT = "dave.freriks@snowflake.com"
+CREATOR = "Dave Freriks - Field CTO for SAP"
 YEAR = "2026"
 BEGIN, END = "<!-- snowflake-sap-partner-team:begin -->", "<!-- snowflake-sap-partner-team:end -->"
 
@@ -56,24 +55,21 @@ _tile = ("<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text
          "font-family='Arial,Helvetica,sans-serif' font-size='17' font-weight='600' fill='%2329B5E8' fill-opacity='0.07'>"
          f"{TEAM}</text></svg>")
 BLOCK = f"""{BEGIN}
-    <!-- (c) {YEAR} Snowflake Inc. Built by the {TEAM}. Contact: {CONTACT} -->
-    <meta name="author" content="{TEAM} ({CONTACT})" />
+    <!-- (c) {YEAR} Snowflake Inc. Built by the {TEAM}. Created by {CREATOR}. -->
+    <meta name="author" content="{CREATOR}, {TEAM}" />
     <meta name="copyright" content="(c) {YEAR} Snowflake Inc. {TEAM}" />
     <style>
       #sf-sap-team-mark {{ position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
         background-image: url("data:image/svg+xml;utf8,{_tile}"); background-repeat: repeat; }}
       #sf-sap-team-badge {{ position: fixed; top: 10px; right: 12px; z-index: 2147483001; display: flex; align-items: center; gap: 10px;
-        padding: 6px 6px 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.96); color: #11567f;
+        padding: 7px 12px 7px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.96); color: #11567f;
         border: 1px solid rgba(17, 86, 127, 0.18); box-shadow: 0 4px 16px rgba(11, 57, 84, 0.18);
         font: 500 11px/1.25 Arial, Helvetica, sans-serif; letter-spacing: 0; max-width: calc(100vw - 24px); }}
       #sf-sap-team-badge .sf-logo {{ height: 18px; width: auto; flex: none; display: block; }}
       #sf-sap-team-badge .sf-who {{ border-left: 1px solid rgba(17, 86, 127, 0.2); padding-left: 10px; white-space: nowrap; }}
       #sf-sap-team-badge b {{ display: block; font-weight: 700; font-size: 11.5px; color: #11567f; }}
       #sf-sap-team-badge span {{ display: block; color: #5b6b7a; font-size: 10.5px; }}
-      #sf-sap-team-badge a {{ color: #fff; background: #29b5e8; padding: 6px 10px; border-radius: 7px; font-weight: 700; font-size: 11px;
-        text-decoration: none; white-space: nowrap; }}
-      #sf-sap-team-badge a:hover {{ background: #11567f; }}
-      @media (max-width: 720px) {{ #sf-sap-team-badge .sf-who {{ display: none; }} }}
+      @media (max-width: 560px) {{ #sf-sap-team-badge .sf-who span {{ display: none; }} }}
       @media print {{ #sf-sap-team-mark {{ position: absolute; }} }}
     </style>
 {END}"""
@@ -82,8 +78,7 @@ BADGE = f"""{BEGIN}
     <div id="sf-sap-team-mark" aria-hidden="true"></div>
     <div id="sf-sap-team-badge" role="contentinfo" aria-label="{TEAM}">
       {snowflake_logo()}
-      <div class="sf-who"><b>Tiger Tech Team</b><span>&copy; {YEAR} Snowflake Inc. &middot; {CONTACT}</span></div>
-      <a href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demo: learn more')}">Contact to learn more</a>
+      <div class="sf-who"><b>Tiger Tech Team</b><span>Created by {CREATOR}</span></div>
     </div>
 {END}"""
 

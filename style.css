@@ -5,8 +5,7 @@ a { color:var(--navy); }
 .wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
 .hero { background:linear-gradient(135deg, var(--deep), var(--navy) 60%, var(--blue)); color:#fff; padding:36px 0 30px; }
 .hero .contact { display:inline-block; margin:14px 0 0; padding:8px 14px; border-radius:12px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); color:#fff; font-size:14px; line-height:1.4; max-width:none; opacity:1; }
-.hero .contact a { display:inline-block; margin:0 3px; padding:1px 9px; border-radius:999px; background:#fff; color:#11567f; font-weight:700; text-decoration:none; }
-.hero .contact a:hover { background:#e6f6fd; }
+.hero .contact b { font-weight:700; }
 footer a { color:inherit; }
 .brand { display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:.02em; opacity:.95; }
 .logo { height:30px; }
