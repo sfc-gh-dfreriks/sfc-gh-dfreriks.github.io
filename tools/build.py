@@ -64,7 +64,7 @@ DEMOS = [
      "Quote to cash across SAP and Salesforce CPQ, carrier tracking, AR automation and bank statements: OTIF, DSO "
      "against best possible, CEI, disputes by root cause, cash application and Customer 360.",
      ["Any SAP", "Non-SAP sources", "dbt", "Cortex"], "mfg-use-cases"),
-    ("aveva", "mfg-production-loss-public", "Production Loss in Dollars",
+    ("aveva", "mfg-production-loss-public", "Production Loss in Dollars - Aveva",
      "AVEVA machine data valued with SAP S/4HANA cost and price: loss in dollars by line, OEE bucket, reason and shift, what one lost "
      "hour of each line is worth, changeover overruns, night-shift rejects and SAP order yield against plan. AVEVA data simulated until "
      "the zero-copy connector is available.",
