@@ -19,7 +19,7 @@ IMG = ROOT / "img"
 GH = "https://github.com/sfc-gh-dfreriks/"
 PAGES = "https://sfc-gh-dfreriks.github.io/"
 CSS_VERSION = __import__("hashlib").sha1((ROOT / "style.css").read_bytes()).hexdigest()[:8]  # busts cached CSS
-CONTACT = "dave.freriks@snowflake.com"  # the Snowflake SAP Partnership Team contact (also in tools/watermark.py)
+CONTACT = "dave.freriks@snowflake.com"  # the Snowflake Tiger Tech Team contact (also in tools/watermark.py)
 
 SECTIONS = [
     ("sap360", "SAP Business Data Cloud 360 apps",
@@ -204,9 +204,9 @@ def page():
 <head>
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>SAP + Snowflake demos · Snowflake SAP Partnership Team</title>
-<meta name=author content="Snowflake SAP Partnership Team ({CONTACT})">
-<meta name=copyright content="(c) {dt.date.today():%Y} Snowflake Inc. Snowflake SAP Partnership Team">
+<title>SAP + Snowflake demos · Snowflake Tiger Tech Team</title>
+<meta name=author content="Snowflake Tiger Tech Team ({CONTACT})">
+<meta name=copyright content="(c) {dt.date.today():%Y} Snowflake Inc. Snowflake Tiger Tech Team">
 <meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing, AVEVA and oil, gas and energy use cases, and ontology explorers.">
 <link rel=icon href="img/snowflake_logo.svg">
 <link rel=stylesheet href="style.css?v={CSS_VERSION}">
@@ -214,8 +214,8 @@ def page():
 <body>
 <header class=hero>
   <div class=wrap>
-    <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>Snowflake SAP Partnership Team</span></div>
-    <p class=contact>These applications are built and maintained by the Snowflake SAP Partnership Team - contact
+    <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>Snowflake Tiger Tech Team</span></div>
+    <p class=contact>These applications are built and maintained by the Snowflake Tiger Tech Team - contact
       <a href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demos: learn more')}">{CONTACT}</a> to learn more.</p>
     <h1>Public demo applications</h1>
     <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing, AVEVA and oil, gas and
@@ -239,7 +239,7 @@ function show(key) {{
 tabs.forEach((t) => t.addEventListener("click", (e) => {{ e.preventDefault(); history.replaceState(null, "", "#" + t.dataset.tab); show(t.dataset.tab); }}));
 show(location.hash.slice(1));
 </script>
-<footer><div class=wrap>&copy; {dt.date.today():%Y} Snowflake Inc. · Built by the Snowflake SAP Partnership Team · <a href="mailto:{CONTACT}">{CONTACT}</a> · updated {dt.date.today():%d %B %Y}</div></footer>
+<footer><div class=wrap>&copy; {dt.date.today():%Y} Snowflake Inc. · Built by the Snowflake Tiger Tech Team · <a href="mailto:{CONTACT}">{CONTACT}</a> · updated {dt.date.today():%d %B %Y}</div></footer>
 </body>
 </html>
 """

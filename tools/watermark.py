@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Snowflake SAP Partnership Team attribution on every public demo app.
+"""Snowflake Tiger Tech Team attribution on every public demo app.
 
     python3 tools/watermark.py            # write the block into every public app's index.html (idempotent)
     python3 tools/watermark.py --check    # list apps whose index.html is missing it or out of date (exit 1)
     python3 tools/watermark.py --list     # where each public app's index.html is
 
 The block sits outside the React root (#root), so no app code changes. It has three parts:
-  - a badge in the top-right corner: the Snowflake logo, "SAP Partnership Team", the contact email and "Contact to learn more";
-  - a faint tiled "Snowflake SAP Partnership Team" watermark (pointer-events: none, so the app stays usable);
+  - a badge in the top-right corner: the Snowflake logo, "Tiger Tech Team", the contact email and "Contact to learn more";
+  - a faint tiled "Snowflake Tiger Tech Team" watermark (pointer-events: none, so the app stays usable);
   - author / copyright meta tags.
 It is wrapped in BEGIN/END markers, so a re-run replaces it. Edit TEAM, CONTACT or BLOCK below, then re-run.
 """
@@ -18,7 +18,7 @@ import re
 import sys
 
 HOME = pathlib.Path.home()
-TEAM = "Snowflake SAP Partnership Team"
+TEAM = "Snowflake Tiger Tech Team"
 CONTACT = "dave.freriks@snowflake.com"
 YEAR = "2026"
 BEGIN, END = "<!-- snowflake-sap-partner-team:begin -->", "<!-- snowflake-sap-partner-team:end -->"
@@ -82,7 +82,7 @@ BADGE = f"""{BEGIN}
     <div id="sf-sap-team-mark" aria-hidden="true"></div>
     <div id="sf-sap-team-badge" role="contentinfo" aria-label="{TEAM}">
       {snowflake_logo()}
-      <div class="sf-who"><b>SAP Partnership Team</b><span>&copy; {YEAR} Snowflake Inc. &middot; {CONTACT}</span></div>
+      <div class="sf-who"><b>Tiger Tech Team</b><span>&copy; {YEAR} Snowflake Inc. &middot; {CONTACT}</span></div>
       <a href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demo: learn more')}">Contact to learn more</a>
     </div>
 {END}"""
