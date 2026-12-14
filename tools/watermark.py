@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Snowflake Tiger Tech Team attribution on every public demo app.
+"""Snowflake Tiger Tech Team attribution on every demo app: the public GitHub Pages sites and the internal / local apps.
 
-    python3 tools/watermark.py            # write the block into every public app's index.html (idempotent)
+    python3 tools/watermark.py            # write the block into every app's index.html (idempotent)
     python3 tools/watermark.py --check    # list apps whose index.html is missing it or out of date (exit 1)
-    python3 tools/watermark.py --list     # where each public app's index.html is
+    python3 tools/watermark.py --list     # where each app's index.html is
+    python3 tools/watermark.py --public   # only the 27 public GitHub Pages apps
 
 The block sits outside the React root (#root), so no app code changes. It has three parts:
   - a badge in the top-right corner: the Snowflake logo, "Tiger Tech Team" and "Created by {CREATOR}";
@@ -40,6 +41,30 @@ APPS = {
         "mfg-emissions-mrv-public", "mfg-jv-partner-exchange-public", "mfg-utilities-m2c-public", "sap-jco-extractor-public"]},
     **{r: GH / r / "client/index.html" for r in ["enterprise-ontology", "p2p-ontology", "supply-chain-ontology"]},
 }
+
+# Internal and local apps (not public): the use-case apps and Warp Core tools, the SAP BDC 360 Native App clients and the
+# local working copies the public sites are built from. Customer packages drop the block (package_use_case.py SCRUB_RULES).
+# Customer one-offs (WBD, BW extract / Viega, Mosaic netback, expense-desk) are deliberately not branded.
+MFG = GH / "mfg-use-cases"
+INTERNAL = {
+    **{f"mfg-use-cases/{u}": MFG / "use_cases" / u / "app/client/index.html" for u in [
+        "01_multi_erp_spend", "03_production_loss", "09_order_to_cash", "10_procure_to_pay", "11_supply_chain_enterprise",
+        "12_finance_enterprise", "13_working_capital_enterprise", "14_sales_enterprise", "15_spend_enterprise",
+        "16_people_enterprise", "30_hydrocarbon_accounting", "31_asset_integrity", "32_downstream_margin", "33_emissions_mrv",
+        "34_jv_partner_exchange", "35_utilities_meter_to_cash"]},
+    "mfg-use-cases/warp_core_studio": MFG / "apps/warp_core_studio/client/index.html",
+    "mfg-use-cases/warp_core_lite": MFG / "apps/warp_core_lite/client/index.html",
+    **{f"sap-bdc-{d}-360 (native app)": SKILLS / f"sap-bdc-{d}-360/service/app/client/index.html"
+       for d in ["finance", "sales", "spend", "people", "supply-chain", "working-capital"]},
+    "sap-jco-snowflake (local app)": SKILLS / "sap-jco-snowflake/sap_jco_extractor_react/client/index.html",
+    "SAP-Qlikstarts/supply_chain_360_native_app": HOME / "Documents/SAP/SAP-Qlikstarts/supply_chain_360_native_app/service/app/client/index.html",
+    "SAP-Qlikstarts/supply_chain_dashboard_react": HOME / "Documents/SAP/SAP-Qlikstarts/supply_chain_dashboard_react/client/index.html",
+    **{f"local/{a}": SKILLS / a / "client/index.html" for a in [
+        "enterprise_ontology_react", "finance_dashboard_react", "ontology_explorer_react", "people_360_react", "sales_360_react",
+        "sap_bdc_ontology_react", "spend_360_react", "working_capital_360_react"]},
+    "local/finance_360_native_app": SKILLS / "finance_360_native_app/service/app/client/index.html",
+}
+
 
 def snowflake_logo() -> str:
     """The official Snowflake logo (img/snowflake_logo.svg, mark and wordmark) inline, coordinates at one decimal (~30 KB,
@@ -97,9 +122,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--public", action="store_true", help="only the public GitHub Pages apps")
     a = ap.parse_args(argv)
     bad = 0
-    for repo, f in APPS.items():
+    for repo, f in (APPS if a.public else {**APPS, **INTERNAL}).items():
         if a.list:
             print(f"{repo:40} {f}")
             continue
