@@ -215,7 +215,8 @@ def page():
   <div class=wrap>
     <div class=topbar>
       <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>Snowflake SAP Partner Team</span></div>
-      <a class=contact href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demos: learn more')}"><b>Contact to learn more</b><span>{CONTACT}</span></a>
+      <p class=contact>These applications are built and maintained by the Snowflake SAP Partnership team - contact
+        <a href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demos: learn more')}">{CONTACT}</a> to learn more.</p>
     </div>
     <h1>Public demo applications</h1>
     <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing, AVEVA and oil, gas and
