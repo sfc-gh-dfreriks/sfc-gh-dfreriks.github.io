@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 IMG = ROOT / "img"
 GH = "https://github.com/sfc-gh-dfreriks/"
 PAGES = "https://sfc-gh-dfreriks.github.io/"
+CSS_VERSION = __import__("hashlib").sha1((ROOT / "style.css").read_bytes()).hexdigest()[:8]  # busts cached CSS
 CONTACT = "dave.freriks@snowflake.com"  # the Snowflake SAP Partnership Team contact (also in tools/watermark.py)
 
 SECTIONS = [
@@ -208,16 +209,14 @@ def page():
 <meta name=copyright content="(c) {dt.date.today():%Y} Snowflake Inc. Snowflake SAP Partnership Team">
 <meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing, AVEVA and oil, gas and energy use cases, and ontology explorers.">
 <link rel=icon href="img/snowflake_logo.svg">
-<link rel=stylesheet href="style.css">
+<link rel=stylesheet href="style.css?v={CSS_VERSION}">
 </head>
 <body>
 <header class=hero>
   <div class=wrap>
-    <div class=topbar>
-      <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>Snowflake SAP Partnership Team</span></div>
-      <p class=contact>These applications are built and maintained by the Snowflake SAP Partnership Team - contact
-        <a href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demos: learn more')}">{CONTACT}</a> to learn more.</p>
-    </div>
+    <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>Snowflake SAP Partnership Team</span></div>
+    <p class=contact>These applications are built and maintained by the Snowflake SAP Partnership Team - contact
+      <a href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demos: learn more')}">{CONTACT}</a> to learn more.</p>
     <h1>Public demo applications</h1>
     <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing, AVEVA and oil, gas and
     energy use cases, and catalog explorers. Every demo runs in the browser with no login, on synthetic or representative data.</p>
