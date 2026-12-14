@@ -6,7 +6,7 @@
     python3 tools/watermark.py --list     # where each public app's index.html is
 
 The block sits outside the React root (#root), so no app code changes. It has three parts:
-  - a corner badge: "Snowflake SAP Partner Team", "Contact to learn more" and the contact email;
+  - a badge in the top-right corner: the Snowflake logo, "SAP Partner Team", the contact email and "Contact to learn more";
   - a faint tiled "Snowflake SAP Partner Team" watermark (pointer-events: none, so the app stays usable);
   - author / copyright meta tags.
 It is wrapped in BEGIN/END markers, so a re-run replaces it. Edit TEAM, CONTACT or BLOCK below, then re-run.
@@ -42,6 +42,16 @@ APPS = {
     **{r: GH / r / "client/index.html" for r in ["enterprise-ontology", "p2p-ontology", "supply-chain-ontology"]},
 }
 
+def snowflake_logo() -> str:
+    """The official Snowflake logo (img/snowflake_logo.svg, mark and wordmark) inline, coordinates at one decimal (~30 KB,
+    indistinguishable at badge size), so every app has it whether or not it ships the file."""
+    src = (pathlib.Path(__file__).resolve().parents[1] / "img" / "snowflake_logo.svg").read_text()
+    paths = re.findall(r'<path d="([^"]+)"', src)
+    rnd = lambda d: re.sub(r"-?\d+\.\d+", lambda m: ("%.1f" % float(m.group())).rstrip("0").rstrip("."), d)
+    return ('<svg class="sf-logo" viewBox="0 0 184 44" role="img" aria-label="Snowflake"><g fill="#29B5E8" transform="translate(0 0.53)">'
+            + "".join(f'<path d="{rnd(d)}"/>' for d in paths) + "</g></svg>")
+
+
 _tile = ("<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='0' y='140' transform='rotate(-24 210 130)' "
          "font-family='Arial,Helvetica,sans-serif' font-size='17' font-weight='600' fill='%2329B5E8' fill-opacity='0.07'>"
          f"{TEAM}</text></svg>")
@@ -52,15 +62,18 @@ BLOCK = f"""{BEGIN}
     <style>
       #sf-sap-team-mark {{ position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
         background-image: url("data:image/svg+xml;utf8,{_tile}"); background-repeat: repeat; }}
-      #sf-sap-team-badge {{ position: fixed; right: 14px; bottom: 14px; z-index: 2147483001; display: flex; align-items: center; gap: 10px;
-        padding: 8px 12px; border-radius: 10px; background: rgba(17, 86, 127, 0.94); color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-        font: 500 12px/1.3 Arial, Helvetica, sans-serif; letter-spacing: 0; max-width: calc(100vw - 28px); }}
-      #sf-sap-team-badge b {{ display: block; font-weight: 700; font-size: 12px; }}
-      #sf-sap-team-badge span {{ display: block; opacity: 0.85; font-size: 11px; }}
-      #sf-sap-team-badge a {{ color: #fff; background: #29b5e8; padding: 6px 10px; border-radius: 7px; font-weight: 700; font-size: 11.5px;
+      #sf-sap-team-badge {{ position: fixed; top: 10px; right: 12px; z-index: 2147483001; display: flex; align-items: center; gap: 10px;
+        padding: 6px 6px 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.96); color: #11567f;
+        border: 1px solid rgba(17, 86, 127, 0.18); box-shadow: 0 4px 16px rgba(11, 57, 84, 0.18);
+        font: 500 11px/1.25 Arial, Helvetica, sans-serif; letter-spacing: 0; max-width: calc(100vw - 24px); }}
+      #sf-sap-team-badge .sf-logo {{ height: 18px; width: auto; flex: none; display: block; }}
+      #sf-sap-team-badge .sf-who {{ border-left: 1px solid rgba(17, 86, 127, 0.2); padding-left: 10px; white-space: nowrap; }}
+      #sf-sap-team-badge b {{ display: block; font-weight: 700; font-size: 11.5px; color: #11567f; }}
+      #sf-sap-team-badge span {{ display: block; color: #5b6b7a; font-size: 10.5px; }}
+      #sf-sap-team-badge a {{ color: #fff; background: #29b5e8; padding: 6px 10px; border-radius: 7px; font-weight: 700; font-size: 11px;
         text-decoration: none; white-space: nowrap; }}
-      #sf-sap-team-badge a:hover {{ background: #56c7ee; }}
-      #sf-sap-team-badge svg {{ flex: none; }}
+      #sf-sap-team-badge a:hover {{ background: #11567f; }}
+      @media (max-width: 720px) {{ #sf-sap-team-badge .sf-who {{ display: none; }} }}
       @media print {{ #sf-sap-team-mark {{ position: absolute; }} }}
     </style>
 {END}"""
@@ -68,8 +81,8 @@ BLOCK = f"""{BEGIN}
 BADGE = f"""{BEGIN}
     <div id="sf-sap-team-mark" aria-hidden="true"></div>
     <div id="sf-sap-team-badge" role="contentinfo" aria-label="{TEAM}">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M11 2h2v5.6l3.2-1.9 1 1.7L13 9.9v4.2l4.2 2.5-1 1.7L13 16.4V22h-2v-5.6l-3.2 1.9-1-1.7L11 14.1V9.9L6.8 7.4l1-1.7L11 7.6z"/></svg>
-      <div><b>{TEAM}</b><span>&copy; {YEAR} Snowflake Inc. &middot; {CONTACT}</span></div>
+      {snowflake_logo()}
+      <div class="sf-who"><b>SAP Partner Team</b><span>&copy; {YEAR} Snowflake Inc. &middot; {CONTACT}</span></div>
       <a href="mailto:{CONTACT}?subject={urllib.parse.quote('SAP + Snowflake demo: learn more')}">Contact to learn more</a>
     </div>
 {END}"""
