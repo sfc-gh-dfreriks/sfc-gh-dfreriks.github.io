@@ -26,12 +26,12 @@ BEGIN, END = "<!-- snowflake-sap-partner-team:begin -->", "<!-- snowflake-sap-pa
 # public site repo -> its index.html (the file Vite builds the site from)
 GH, SKILLS = HOME / "Documents/GitHub", HOME / "Documents/SAP/SAP Skills"
 APPS = {
-    "finance-360-public": SKILLS / "finance-360-public/index.html",
-    "sales-360-public": SKILLS / "sales-360-public/index.html",
-    "spend-360-public": SKILLS / "spend-360-public/index.html",
-    "people-360-public": SKILLS / "people-360-public/index.html",
-    "working-capital-360-public": SKILLS / "working-capital-360-public/index.html",
-    "supply-chain-360-public": HOME / "Documents/SAP/SAP-Qlikstarts/supply-chain-360-public/index.html",
+    "sap-bdc-finance-public": SKILLS / "finance-360-public/index.html",
+    "sap-bdc-sales-public": SKILLS / "sales-360-public/index.html",
+    "sap-bdc-spend-public": SKILLS / "spend-360-public/index.html",
+    "sap-bdc-people-public": SKILLS / "people-360-public/index.html",
+    "sap-bdc-working-capital-public": SKILLS / "working-capital-360-public/index.html",
+    "sap-bdc-supply-chain-public": HOME / "Documents/SAP/SAP-Qlikstarts/supply-chain-360-public/index.html",
     "sap-bdc-data-products": SKILLS / "sap-bdc-data-products/client/index.html",
     **{r: GH / r / "index.html" for r in [
         "mfg-order-to-cash-public", "mfg-production-loss-public", "mfg-energy-carbon-public", "mfg-multi-erp-spend-public", "mfg-procure-to-pay-public",
@@ -42,7 +42,7 @@ APPS = {
     **{r: GH / r / "client/index.html" for r in ["enterprise-ontology", "p2p-ontology", "supply-chain-ontology"]},
 }
 
-# Internal and local apps (not public): the use-case apps and Warp Core tools, the SAP BDC 360 Native App clients and the
+# Internal and local apps (not public): the use-case apps and Warp Core tools, the SAP BDC Native App clients and the
 # local working copies the public sites are built from. Customer packages drop the block (package_use_case.py SCRUB_RULES).
 # Customer one-offs (WBD, BW extract / Viega, Mosaic netback, expense-desk) are deliberately not branded.
 MFG = GH / "mfg-use-cases"

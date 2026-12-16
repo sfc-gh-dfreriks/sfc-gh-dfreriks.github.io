@@ -21,7 +21,7 @@ CSS_VERSION = __import__("hashlib").sha1((ROOT / "style.css").read_bytes()).hexd
 CREATOR = "Dave Freriks - Field CTO for SAP"  # also in tools/watermark.py
 
 SECTIONS = [
-    ("sap360", "SAP Business Data Cloud 360 apps",
+    ("sap360", "SAP Business Data Cloud apps",
      "Full applications over SAP BDC data products shared zero-copy into Snowflake: medallion SQL, a semantic view, "
      "a Cortex Agent and a React app. Each also ships as a Snowflake Native App."),
     ("mfg", "Manufacturing use cases",
@@ -34,30 +34,30 @@ SECTIONS = [
      "The same framework for oil, gas, energy and utilities: SAP IS-Oil and IS-U (simulated) plus operational sources such as "
      "historians, LDAR, CTRM, satellite and CEMS emissions, partner portals and smart meters."),
     ("explore", "Ontologies and explorers",
-     "Browse the SAP BDC catalog and the knowledge graphs that tie the 360 apps together."),
+     "Browse the SAP BDC catalog and the knowledge graphs that tie the SAP BDC apps together."),
 ]
 
 # Shorter names for the tab bar.
-TAB_LABEL = {"sap360": "SAP BDC 360", "mfg": "Manufacturing", "aveva": "AVEVA", "oge": "Oil, Gas & Energy", "explore": "Ontologies & explorers"}
+TAB_LABEL = {"sap360": "SAP BDC", "mfg": "Manufacturing", "aveva": "AVEVA", "oge": "Oil, Gas & Energy", "explore": "Ontologies & explorers"}
 
 # (section, site repo, title, description, tags, source repo: kept for reference, not linked on the page)
 DEMOS = [
-    ("sap360", "finance-360-public", "Finance 360",
+    ("sap360", "sap-bdc-finance-public", "Finance",
      "Live, AI-powered finance analytics from SAP BDC standard data products, with Ask Cortex on every page and a "
      "Cortex Agent in Snowflake Intelligence.", ["SAP BDC", "Cortex Agent", "Native App"], "sap-bdc-finance-360"),
-    ("sap360", "sales-360-public", "Sales 360",
+    ("sap360", "sap-bdc-sales-public", "Sales",
      "Sales and CRM analytics from SAP BDC standard data products, with Ask Cortex on every page and a Cortex Agent "
      "in Snowflake Intelligence.", ["SAP BDC", "Cortex Agent", "Native App"], "sap-bdc-sales-360"),
-    ("sap360", "spend-360-public", "Spend 360",
+    ("sap360", "sap-bdc-spend-public", "Spend",
      "Spend intelligence from SAP BDC standard data products: procurement and supplier spend, with Ask Cortex on "
      "every page and a Cortex Agent in Snowflake Intelligence.", ["SAP BDC", "Cortex Agent", "Native App"], "sap-bdc-spend-360"),
-    ("sap360", "people-360-public", "People 360",
+    ("sap360", "sap-bdc-people-public", "People",
      "Workforce analytics from SAP BDC standard data products, with Ask Cortex on every page and a Cortex Agent in "
      "Snowflake Intelligence.", ["SAP BDC", "Cortex Agent", "Native App"], "sap-bdc-people-360"),
-    ("sap360", "supply-chain-360-public", "Supply Chain 360",
+    ("sap360", "sap-bdc-supply-chain-public", "Supply Chain",
      "Supply-chain analytics from SAP BDC standard data products, with Ask Cortex on every page and a Cortex Agent "
      "in Snowflake Intelligence.", ["SAP BDC", "Cortex Agent", "Native App"], "sap-bdc-supply-chain-360"),
-    ("sap360", "working-capital-360-public", "Working Capital 360",
+    ("sap360", "sap-bdc-working-capital-public", "Working Capital",
      "Cash conversion from SAP BDC data products: DSO, DPO, DIO and the cash conversion cycle, AR and AP, cash "
      "and liquidity, early payment and supply chain finance, and inventory.", ["SAP BDC", "Cortex Agent", "Native App"], "sap-bdc-working-capital-360"),
     ("mfg", "mfg-order-to-cash-public", "Orders to Cash",
@@ -107,7 +107,7 @@ DEMOS = [
      "Hire to retire across SAP HCM and SuccessFactors: workforce movement, attrition and regretted exits, time to fill and its overtime "
      "cost, pay against ranges and between women and men, early warnings from sickness and engagement, retirements and payroll leakage.",
      ["SAP HCM + SuccessFactors", "BDC", "Payroll, engagement", "Cortex"], "mfg-use-cases"),
-    ("oge", "mfg-hydrocarbon-accounting-public", "Hydrocarbon Accounting 360",
+    ("oge", "mfg-hydrocarbon-accounting-public", "Hydrocarbon Accounting",
      "From the wellhead to the owner check: production volumes, valuation and realized prices, royalties and owner "
      "distribution, lease operating expense, netbacks and volume-to-revenue reconciliation.",
      ["Any SAP", "IS-Oil", "Land & field tickets", "Cortex"], "mfg-use-cases"),
@@ -132,7 +132,7 @@ DEMOS = [
      "delivery, payment collection and exceptions, with ten KPIs against industry benchmarks.",
      ["Any SAP", "IS-U", "AMI", "Cortex"], "mfg-use-cases"),
     ("explore", "enterprise-ontology", "Enterprise Ontology",
-     "The master ontology across six SAP BDC 360 apps on Snowflake: the business entities they share and the "
+     "The master ontology across six SAP BDC apps on Snowflake: the business entities they share and the "
      "graph that links them.", ["Ontology", "Knowledge graph"], "enterprise-ontology"),
     ("explore", "p2p-ontology", "Procure to Pay Ontology",
      "Procure-to-pay risk and recovery built entirely on Snowflake Business Ontology: a high-risk supplier fails, "
@@ -211,7 +211,7 @@ def page():
 <title>SAP + Snowflake demos · Snowflake Tiger Tech Team</title>
 <meta name=author content="{CREATOR}, Snowflake Tiger Tech Team">
 <meta name=copyright content="(c) {dt.date.today():%Y} Snowflake Inc. Snowflake Tiger Tech Team">
-<meta name=description content="Public SAP and Snowflake demo applications: SAP BDC 360 apps, manufacturing, AVEVA and oil, gas and energy use cases, and ontology explorers.">
+<meta name=description content="Public SAP and Snowflake demo applications: SAP BDC apps, manufacturing, AVEVA and oil, gas and energy use cases, and ontology explorers.">
 <link rel=icon href="img/snowflake_logo.svg">
 <link rel=stylesheet href="style.css?v={CSS_VERSION}">
 </head>
@@ -221,7 +221,7 @@ def page():
     <div class=brand><img src="img/snowflake_logo.svg" alt="Snowflake" class=logo><span>Snowflake Tiger Tech Team</span></div>
     <p class=contact>These applications are built and maintained by the Snowflake Tiger Tech Team. Created by <b>{CREATOR}</b>.</p>
     <h1>Public demo applications</h1>
-    <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud 360 apps, portable manufacturing, AVEVA and oil, gas and
+    <p>Working demos of SAP data on Snowflake: SAP Business Data Cloud apps, portable manufacturing, AVEVA and oil, gas and
     energy use cases, and catalog explorers. Every demo runs in the browser with no login, on synthetic or representative data.</p>
   </div>
 </header>

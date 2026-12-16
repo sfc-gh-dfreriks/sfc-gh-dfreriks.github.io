@@ -1,5 +1,5 @@
 {
- "finance-360-public": [
+ "sap-bdc-finance-public": [
   "Ask Cortex",
   "Executive Dashboard",
   "General Ledger",
@@ -10,7 +10,7 @@
   "Period Analysis",
   "BDC Sources & Lineage"
  ],
- "sales-360-public": [
+ "sap-bdc-sales-public": [
   "Ask Cortex",
   "Executive Dashboard",
   "Sales Funnel",
@@ -20,7 +20,7 @@
   "Sales Forecast",
   "BDC Sources & Lineage"
  ],
- "spend-360-public": [
+ "sap-bdc-spend-public": [
   "Ask Cortex",
   "Executive Dashboard",
   "Categories",
@@ -32,7 +32,7 @@
   "Purchase Orders",
   "BDC Sources & Lineage"
  ],
- "people-360-public": [
+ "sap-bdc-people-public": [
   "Ask Cortex",
   "Executive Dashboard",
   "Headcount",
@@ -47,7 +47,7 @@
   "Employees",
   "BDC Sources & Lineage"
  ],
- "supply-chain-360-public": [
+ "sap-bdc-supply-chain-public": [
   "Ask Cortex",
   "Executive Dashboard",
   "Production Planning",
@@ -65,7 +65,7 @@
   "SC Forecasting",
   "BDC Sources & Lineage"
  ],
- "working-capital-360-public": [
+ "sap-bdc-working-capital-public": [
   "Ask Cortex",
   "Executive Dashboard",
   "Cash & Liquidity",
